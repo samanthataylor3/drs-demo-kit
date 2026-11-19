@@ -1,0 +1,51 @@
+{
+ "reviewer": "correctness",
+ "status": "complete",
+ "findings": [
+  {
+   "id": "CORR-1",
+   "severity": "high",
+   "file": "src/tracker/coords.py",
+   "line": 19,
+   "title": "azimuth_delta does not wrap across north",
+   "evidence": "azimuth_delta(359.5, 0.5) returns -359.0 instead of 1.0, so associate rejects a plot 1 degree from its track whenever the target crosses north and a duplicate track is initiated. Breaks CRD-001.",
+   "fix": "Return ((b - a + 180) % 360) - 180."
+  },
+  {
+   "id": "CORR-2",
+   "severity": "high",
+   "file": "src/tracker/coords.py",
+   "line": 24,
+   "title": "to_enu passes degrees to math.sin and math.cos",
+   "evidence": "The docstring and module conventions say degrees, but math.cos/math.sin take radians. to_enu(10000, 90, 0) returns (8940, -4481, 0) instead of (10000, 0, 0). Breaks CRD-002.",
+   "fix": "Convert with math.radians before the trig calls."
+  },
+  {
+   "id": "CORR-3",
+   "severity": "medium",
+   "file": "src/tracker/detection.py",
+   "line": 20,
+   "title": "CA-CFAR noise estimate includes the guard cells",
+   "evidence": "The window skips only the cell under test, so guard cells are averaged into the noise. With targets in cells 50 (40.0) and 52 (10.0) on a 1.0 floor, ca_cfar returns [50] instead of [50, 52]: the strong target masks its neighbour. Breaks DET-001.",
+   "fix": "Take training cells from [i-guard-train, i-guard) and (i+guard, i+guard+train]."
+  },
+  {
+   "id": "CORR-4",
+   "severity": "medium",
+   "file": "src/tracker/track_table.py",
+   "line": 14,
+   "title": "M-of-N confirmation is off by one",
+   "evidence": "m_of_n uses `> m`, so a track needs 4 of 4 hits. m_of_n([hit, miss, hit, hit]) returns False although 3 of the last 4 scans were hits. Breaks TRK-003.",
+   "fix": "Use `>= m`."
+  },
+  {
+   "id": "CORR-5",
+   "severity": "low",
+   "file": "src/tracker/association.py",
+   "line": 19,
+   "title": "in_instrumented_range excludes its endpoints",
+   "evidence": "The docstring says endpoints are included, but `min_m < range_m < max_m` drops a plot at exactly 500 m. Breaks ASC-001.",
+   "fix": "Use `min_m <= range_m <= max_m`."
+  }
+ ]
+}

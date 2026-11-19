@@ -1,0 +1,33 @@
+{
+ "reviewer": "concurrency",
+ "status": "complete",
+ "findings": [
+  {
+   "id": "CONC-1",
+   "severity": "high",
+   "file": "src/tracker/track_table.py",
+   "line": 25,
+   "title": "Track number allocated outside the lock",
+   "evidence": "new_track reads self._next_id on line 25 and writes it back on line 27 without holding self._lock. Two radar threads can read the same value and initiate two tracks with one number; scripts/prove_bugs.py shows duplicates. Breaks TRK-001.",
+   "fix": "Read, increment and insert under one `with self._lock:` block."
+  },
+  {
+   "id": "CONC-2",
+   "severity": "medium",
+   "file": "src/tracker/track_table.py",
+   "line": 33,
+   "title": "Check-then-act in update",
+   "evidence": "update checks `track_id in self._tracks` outside the lock, then indexes the dict inside it. If prune deletes the track in between, update raises KeyError. Breaks TRK-002.",
+   "fix": "Do the membership check inside the lock."
+  },
+  {
+   "id": "CONC-3",
+   "severity": "medium",
+   "file": "src/tracker/track_table.py",
+   "line": 49,
+   "title": "prune iterates the table without the lock",
+   "evidence": "The comprehension on line 49 iterates self._tracks while other radar threads insert, which can raise `RuntimeError: dictionary changed size during iteration`. Breaks TRK-002.",
+   "fix": "Build the stale list inside the lock."
+  }
+ ]
+}

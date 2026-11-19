@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1180" viewBox="0 0 1600 1180">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2A37"/></marker>
+<marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D9711C"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E9E5B"/></marker>
+<marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7A4FD6"/></marker>
+</defs>
+<rect width="1600" height="1180" fill="#FFFFFF"/>
+<text x="40" y="46" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1F2A37" text-anchor="start">How the demo kit fits together</text>
+<text x="40" y="72" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#5B6573" text-anchor="start">One /code-review run, top to bottom. Left: what the agents do. Right: what the harness enforces around them.</text>
+<rect x="40" y="100" width="1060" height="150" rx="12" fill="#F4F6F8" stroke="#1F2A37" stroke-width="2"/>
+<text x="60" y="130" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2A37" text-anchor="start">MAIN AGENT  =  ORCHESTRATOR</text>
+<rect x="60" y="148" width="290" height="84" rx="10" fill="#EAF1FF" stroke="#3B6FD8" stroke-width="2"/>
+<text x="76" y="174" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5B6573" text-anchor="start">You type</text>
+<text x="76" y="195" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#1F2A37" text-anchor="start">/code-review src/tracker/</text>
+<text x="76" y="216" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5B6573" text-anchor="start">starts the skill in the main agent</text>
+<line x1="350" y1="190" x2="390" y2="190" stroke="#1F2A37" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="392" y="148" width="360" height="84" rx="10" fill="#EAF1FF" stroke="#3B6FD8" stroke-width="2"/>
+<text x="408" y="172" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#1F2A37" text-anchor="start">.devin/skills/code-review/SKILL.md</text>
+<text x="408" y="193" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1F2A37" text-anchor="start">A plain skill (no subagent line), so it</text>
+<text x="408" y="214" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1F2A37" text-anchor="start">runs inline and can start subagents</text>
+<rect x="772" y="148" width="312" height="84" rx="10" fill="#EAF1FF" stroke="#3B6FD8" stroke-width="2"/>
+<text x="788" y="172" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#1F2A37" text-anchor="start">AGENTS.md</text>
+<text x="788" y="193" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1F2A37" text-anchor="start">Project rules every agent reads:</text>
+<text x="788" y="214" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1F2A37" text-anchor="start">units, review-out/ contract, JSON shape</text>
+<rect x="40" y="330" width="520" height="170" rx="12" fill="#EAF1FF" stroke="#3B6FD8" stroke-width="2"/>
+<text x="58" y="358" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#3B6FD8" text-anchor="start">SUBAGENT 1  ·  CONCURRENCY</text>
+<text x="58" y="384" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#1F2A37" text-anchor="start">skill:   .devin/skills/review-concurrency/SKILL.md</text>
+<text x="58" y="405" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#1F2A37" text-anchor="start">binding: agent: concurrency-reviewer</text>
+<text x="58" y="426" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#1F2A37" text-anchor="start">profile: .devin/agents/concurrency-reviewer.md</text>
+<rect x="58" y="446" width="484" height="38" rx="8" fill="#FFF1E6" stroke="#D9711C" stroke-width="2"/>
+<text x="72" y="470" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#9A4A0E" text-anchor="start">Own context window  ·  tools from profile only: read, grep, glob, edit</text>
+<rect x="580" y="330" width="520" height="170" rx="12" fill="#EAF1FF" stroke="#3B6FD8" stroke-width="2"/>
+<text x="598" y="358" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#3B6FD8" text-anchor="start">SUBAGENT 2  ·  CORRECTNESS</text>
+<text x="598" y="384" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#1F2A37" text-anchor="start">skill:   .devin/skills/review-correctness/SKILL.md</text>
+<text x="598" y="405" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#1F2A37" text-anchor="start">binding: agent: correctness-reviewer</text>
+<text x="598" y="426" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#1F2A37" text-anchor="start">profile: .devin/agents/correctness-reviewer.md</text>
+<rect x="598" y="446" width="484" height="38" rx="8" fill="#FFF1E6" stroke="#D9711C" stroke-width="2"/>
+<text x="612" y="470" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#9A4A0E" text-anchor="start">Own context window  ·  tools from profile only: read, grep, glob, edit</text>
+<line x1="300" y1="250" x2="300" y2="326" stroke="#1F2A37" stroke-width="2" marker-end="url(#ah)"/>
+<text x="310" y="295" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2A37" text-anchor="start">step 2</text>
+<line x1="840" y1="250" x2="840" y2="326" stroke="#1F2A37" stroke-width="2" marker-end="url(#ah)"/>
+<text x="850" y="295" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2A37" text-anchor="start">step 3</text>
+<rect x="40" y="560" width="1060" height="120" rx="12" fill="#E9F7EF" stroke="#2E9E5B" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="60" y="586" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#1E7445" text-anchor="start">review-out/</text>
+<text x="1084" y="586" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E7445" text-anchor="end">agents hand off through files</text>
+<rect x="130" y="604" width="340" height="56" rx="8" fill="#E9F7EF" stroke="#2E9E5B" stroke-width="2"/>
+<text x="300" y="638" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#1E7445" text-anchor="middle">concurrency.json</text>
+<rect x="670" y="604" width="340" height="56" rx="8" fill="#E9F7EF" stroke="#2E9E5B" stroke-width="2"/>
+<text x="840" y="638" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#1E7445" text-anchor="middle">correctness.json</text>
+<line x1="300" y1="500" x2="300" y2="600" stroke="#2E9E5B" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="310" y="545" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#2E9E5B" text-anchor="start">writes</text>
+<line x1="840" y1="500" x2="840" y2="600" stroke="#2E9E5B" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="850" y="545" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#2E9E5B" text-anchor="start">writes</text>
+<rect x="500" y="606" width="140" height="52" rx="8" fill="#F4F6F8" stroke="#1F2A37" stroke-width="2"/>
+<text x="512" y="627" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2A37" text-anchor="start">step 4</text>
+<text x="512" y="644" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2A37" text-anchor="start">validate, retry once</text>
+<path d="M 570 606 C 570 560, 570 300, 570 252" fill="none" stroke="#1F2A37" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+<text x="582" y="530" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#5B6573" text-anchor="start">orchestrator checks</text>
+<text x="582" y="545" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#5B6573" text-anchor="start">both files parse</text>
+<rect x="310" y="740" width="520" height="150" rx="12" fill="#EAF1FF" stroke="#3B6FD8" stroke-width="2"/>
+<text x="328" y="768" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#3B6FD8" text-anchor="start">SUBAGENT 3  ·  PRESENTER</text>
+<text x="328" y="794" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#1F2A37" text-anchor="start">skill:   .devin/skills/review-present/SKILL.md</text>
+<text x="328" y="815" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#1F2A37" text-anchor="start">binding: agent: presenter</text>
+<text x="328" y="836" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2A37" text-anchor="start">Reads both JSON files. Never sees the reviewers' context.</text>
+<rect x="328" y="846" width="484" height="30" rx="8" fill="#FFF1E6" stroke="#D9711C" stroke-width="2"/>
+<text x="342" y="866" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#9A4A0E" text-anchor="start">Own context window  ·  tools from presenter profile only</text>
+<line x1="300" y1="660" x2="420" y2="736" stroke="#2E9E5B" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="318" y="705" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#2E9E5B" text-anchor="start">reads</text>
+<line x1="840" y1="660" x2="720" y2="736" stroke="#2E9E5B" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="790" y="705" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#2E9E5B" text-anchor="start">reads</text>
+<path d="M 40 238 L 22 238 L 22 815 L 306 815" fill="none" stroke="#1F2A37" stroke-width="2" marker-end="url(#ah)"/>
+<text x="150" y="806" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2A37" text-anchor="start">step 5</text>
+<rect x="310" y="940" width="210" height="56" rx="8" fill="#E9F7EF" stroke="#2E9E5B" stroke-width="2"/>
+<text x="415" y="974" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#1E7445" text-anchor="middle">REPORT.md</text>
+<line x1="415" y1="890" x2="415" y2="936" stroke="#2E9E5B" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="425" y="920" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#2E9E5B" text-anchor="start">writes</text>
+<rect x="556" y="940" width="300" height="56" rx="8" fill="#FFF1E6" stroke="#D9711C" stroke-width="2"/>
+<text x="572" y="962" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#9A4A0E" text-anchor="start">Stop hook gate</text>
+<text x="572" y="980" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9A4A0E" text-anchor="start">finish allowed only if REPORT.md is current</text>
+<line x1="520" y1="968" x2="552" y2="968" stroke="#D9711C" stroke-width="2" marker-end="url(#aho)"/>
+<rect x="892" y="940" width="208" height="56" rx="8" fill="#F4F6F8" stroke="#1F2A37" stroke-width="2"/>
+<text x="908" y="962" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2A37" text-anchor="start">Done</text>
+<text x="908" y="980" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2A37" text-anchor="start">summary + report path to you</text>
+<line x1="856" y1="968" x2="888" y2="968" stroke="#1F2A37" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1140" y="100" width="420" height="896" rx="14" fill="#FFFBF7" stroke="#D9711C" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="1160" y="130" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#9A4A0E" text-anchor="start">HARNESS  ·  enforced outside the model</text>
+<text x="1160" y="151" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5B6573" text-anchor="start">Applies to the main agent and every subagent</text>
+<rect x="1160" y="168" width="380" height="196" rx="12" fill="#FFF1E6" stroke="#D9711C" stroke-width="2"/>
+<text x="1176" y="194" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#9A4A0E" text-anchor="start">Permissions</text>
+<text x="1176" y="214" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#9A4A0E" text-anchor="start">.devin/config.json</text>
+<text x="1176" y="240" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#1F2A37" text-anchor="start">allow   reads, pytest, git status/diff/log,</text>
+<text x="1176" y="262" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#1F2A37" text-anchor="start">        requirements MCP</text>
+<text x="1176" y="284" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#1F2A37" text-anchor="start">ask     git commit, git push, pip</text>
+<text x="1176" y="306" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#1F2A37" text-anchor="start">deny    .env*, rm -rf, curl, wget,</text>
+<text x="1176" y="328" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#1F2A37" text-anchor="start">        writes to docs/requirements.json</text>
+<rect x="1160" y="384" width="380" height="330" rx="12" fill="#FFF1E6" stroke="#D9711C" stroke-width="2"/>
+<text x="1176" y="410" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#9A4A0E" text-anchor="start">Hooks</text>
+<text x="1176" y="430" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#9A4A0E" text-anchor="start">.devin/hooks.v1.json  ·  scripts/hooks/</text>
+<rect x="1176" y="450" width="348" height="80" rx="8" fill="#FFF1E6" stroke="#D9711C" stroke-width="2"/>
+<text x="1190" y="472" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#9A4A0E" text-anchor="start">PreToolUse</text>
+<text x="1510" y="472" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6573" text-anchor="end">before edit / write</text>
+<text x="1190" y="494" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#1F2A37" text-anchor="start">guard_change_controlled.py</text>
+<text x="1190" y="516" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2A37" text-anchor="start">blocks edits to CHANGE-CONTROLLED icd.py</text>
+<rect x="1176" y="538" width="348" height="80" rx="8" fill="#FFF1E6" stroke="#D9711C" stroke-width="2"/>
+<text x="1190" y="560" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#9A4A0E" text-anchor="start">PostToolUse</text>
+<text x="1510" y="560" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6573" text-anchor="end">after edit / write</text>
+<text x="1190" y="582" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#1F2A37" text-anchor="start">run_tests.py</text>
+<text x="1190" y="604" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2A37" text-anchor="start">runs pytest, reports result to the agent</text>
+<rect x="1176" y="626" width="348" height="80" rx="8" fill="#FFF1E6" stroke="#D9711C" stroke-width="2"/>
+<text x="1190" y="648" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#9A4A0E" text-anchor="start">Stop</text>
+<text x="1510" y="648" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6573" text-anchor="end">agent tries to finish</text>
+<text x="1190" y="670" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#1F2A37" text-anchor="start">require_report.py</text>
+<text x="1190" y="692" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2A37" text-anchor="start">blocks until REPORT.md is current</text>
+<path d="M 1176 652 L 1120 652 L 1120 918 L 706 918 L 706 936" fill="none" stroke="#D9711C" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aho)"/>
+<rect x="1160" y="734" width="380" height="150" rx="12" fill="#F3EDFF" stroke="#7A4FD6" stroke-width="2"/>
+<text x="1176" y="760" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#5B34B0" text-anchor="start">Local MCP server</text>
+<text x="1176" y="780" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#5B34B0" text-anchor="start">.devin/mcp_config.json</text>
+<text x="1176" y="804" font-family="Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#1F2A37" text-anchor="start">requirements: tools/requirements_mcp/server.py</text>
+<text x="1176" y="824" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1F2A37" text-anchor="start">trace_file  ·  get_requirement  ·  search_requirements</text>
+<text x="1176" y="844" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1F2A37" text-anchor="start">Standard library only, runs air-gapped</text>
+<text x="1176" y="864" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1F2A37" text-anchor="start">Used by /fix-finding to trace a bug to its requirement</text>
+<rect x="1160" y="904" width="380" height="92" rx="12" fill="#EAF1FF" stroke="#3B6FD8" stroke-width="2"/>
+<text x="1176" y="930" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#3B6FD8" text-anchor="start">Profiles define each subagent</text>
+<text x="1176" y="952" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1F2A37" text-anchor="start">.devin/agents/*.md: name, description, model,</text>
+<text x="1176" y="972" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1F2A37" text-anchor="start">allowed-tools, max-nesting.</text>
+<rect x="40" y="1040" width="660" height="110" rx="12" fill="#F4F6F8" stroke="#1F2A37" stroke-width="2"/>
+<text x="58" y="1066" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2A37" text-anchor="start">ALTERNATIVE  ·  external graph (LangGraph-style)</text>
+<text x="58" y="1090" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#1F2A37" text-anchor="start">scripts/orchestrate.py  -&gt;  devin -p  x3</text>
+<text x="58" y="1110" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1F2A37" text-anchor="start">Fixed order in code: concurrency + correctness in parallel, validate,</text>
+<text x="58" y="1130" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1F2A37" text-anchor="start">retry once, then presenter. Each stage is a new process with a new context.</text>
+<rect x="720" y="1040" width="380" height="110" rx="12" fill="#EAF1FF" stroke="#3B6FD8" stroke-width="2"/>
+<text x="738" y="1066" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#3B6FD8" text-anchor="start">AFTER THE REVIEW  ·  /fix-finding &lt;ID&gt;</text>
+<text x="738" y="1090" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1F2A37" text-anchor="start">Traces the finding with the MCP server, writes a</text>
+<text x="738" y="1110" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1F2A37" text-anchor="start">failing test, makes the smallest fix. Hooks guard</text>
+<text x="738" y="1130" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1F2A37" text-anchor="start">the edit and rerun tests.</text>
+<rect x="1140" y="1040" width="420" height="110" rx="12" fill="#FFFFFF" stroke="#D0D5DB" stroke-width="1.5"/>
+<text x="1158" y="1066" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2A37" text-anchor="start">Legend</text>
+<rect x="1158" y="1084" width="20" height="16" rx="4" fill="#EAF1FF" stroke="#3B6FD8" stroke-width="2"/>
+<text x="1186" y="1097" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2A37" text-anchor="start">Instructions the model reads</text>
+<rect x="1358" y="1084" width="20" height="16" rx="4" fill="#FFF1E6" stroke="#D9711C" stroke-width="2"/>
+<text x="1386" y="1097" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2A37" text-anchor="start">Enforced by the harness</text>
+<rect x="1158" y="1114" width="20" height="16" rx="4" fill="#E9F7EF" stroke="#2E9E5B" stroke-width="2"/>
+<text x="1186" y="1127" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2A37" text-anchor="start">Files on disk</text>
+<rect x="1358" y="1114" width="20" height="16" rx="4" fill="#F3EDFF" stroke="#7A4FD6" stroke-width="2"/>
+<text x="1386" y="1127" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2A37" text-anchor="start">MCP tool server</text>
+</svg>

@@ -1,0 +1,82 @@
+{
+  "requirements": [
+    {
+      "id": "TRK-001",
+      "title": "Unique track numbers",
+      "text": "Each new track receives a track number that is unique for the life of the process, including when several radars initiate tracks at once.",
+      "implemented_in": [
+        "src/tracker/track_table.py"
+      ],
+      "verified_by": []
+    },
+    {
+      "id": "TRK-002",
+      "title": "Thread-safe track maintenance",
+      "text": "Track updates and pruning are safe to call from every radar's ingest thread at once.",
+      "implemented_in": [
+        "src/tracker/track_table.py"
+      ],
+      "verified_by": []
+    },
+    {
+      "id": "TRK-003",
+      "title": "M-of-N confirmation",
+      "text": "A tentative track is confirmed when at least 3 of its last 4 scans were hits.",
+      "implemented_in": [
+        "src/tracker/track_table.py"
+      ],
+      "verified_by": [
+        "tests/test_radar.py"
+      ]
+    },
+    {
+      "id": "DET-001",
+      "title": "CA-CFAR guard cells",
+      "text": "The CA-CFAR noise estimate excludes the cell under test and its guard cells, so a target does not raise its own threshold or mask a target in a neighbouring cell.",
+      "implemented_in": [
+        "src/tracker/detection.py"
+      ],
+      "verified_by": [
+        "tests/test_radar.py"
+      ]
+    },
+    {
+      "id": "CRD-001",
+      "title": "Signed azimuth difference",
+      "text": "The azimuth difference between two plots is the smallest signed rotation, in [-180, 180) degrees, including across north.",
+      "implemented_in": [
+        "src/tracker/coords.py"
+      ],
+      "verified_by": [
+        "tests/test_radar.py"
+      ]
+    },
+    {
+      "id": "CRD-002",
+      "title": "Polar to ENU conversion",
+      "text": "Range, azimuth (clockwise from north) and elevation in degrees convert to east-north-up metres for every azimuth and elevation.",
+      "implemented_in": [
+        "src/tracker/coords.py"
+      ],
+      "verified_by": []
+    },
+    {
+      "id": "ASC-001",
+      "title": "Instrumented range",
+      "text": "A plot exactly at the minimum or maximum instrumented range is inside coverage.",
+      "implemented_in": [
+        "src/tracker/association.py"
+      ],
+      "verified_by": []
+    },
+    {
+      "id": "ICD-100",
+      "title": "Track report layout",
+      "text": "The track report sent to the display matches ICD version 3.2. Changes need an approved change request.",
+      "implemented_in": [
+        "src/tracker/icd.py"
+      ],
+      "verified_by": []
+    }
+  ]
+}

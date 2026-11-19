@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(**)",
+      "Exec(python3 -m pytest)",
+      "Exec(python3 scripts/prove_bugs.py)",
+      "Exec(git status)",
+      "Exec(git diff)",
+      "Exec(git log)",
+      "mcp__requirements__*"
+    ],
+    "ask": [
+      "Exec(git commit)",
+      "Exec(git push)",
+      "Exec(pip)"
+    ],
+    "deny": [
+      "Read(.env*)",
+      "Write(.env*)",
+      "Write(docs/requirements.json)",
+      "Exec(rm -rf)",
+      "Exec(curl)",
+      "Exec(wget)"
+    ]
+  }
+}

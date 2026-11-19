@@ -1,0 +1,11 @@
+{
+  "otel": {
+    "endpoint": "http://localhost:4318",
+    "resource_attributes": {
+      "team.id": "radar",
+      "deployment.environment": "demo"
+    },
+    "log_export_interval_ms": 1000,
+    "metric_export_interval_ms": 10000
+  }
+}
